@@ -1,5 +1,6 @@
 // Prints which WebGL renderer Chrome gets. Exit 2 on a software renderer.
-import { chromium } from 'playwright-core';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright-core'); // global install, found via NODE_PATH
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: process.env.CHROME_ARGS.split(' ') });
 const p = await b.newPage();
 const r = await p.evaluate(() => {
