@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     NODE_PATH=/usr/lib/node_modules \
     PYTHONUNBUFFERED=1
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
-      python3 python3-pip python3-numpy ffmpeg libvulkan1 fonts-noto-core \
+      python3 python3-pip python3-numpy ffmpeg libvulkan1 libegl1 libgl1 libgles2 fonts-noto-core \
  && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google.gpg \
  && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google.gpg] https://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
  && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
