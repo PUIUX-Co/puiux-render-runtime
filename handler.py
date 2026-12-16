@@ -7,7 +7,7 @@ Yields {"log": "..."} lines, then {"file", "i", "n", "size", "sha256", "data"} c
 (base64, 1 MiB raw each), then {"done": true, "rc": int, "secs": float}.
 """
 
-import base64, hashlib, io, os, subprocess, tarfile, tempfile, time
+import base64, hashlib, io, os, shutil, subprocess, tarfile, tempfile, time
 import runpod
 
 CHUNK = 1 << 20
@@ -79,6 +79,7 @@ def handler(job):
                 "sha256": h,
                 "data": base64.b64encode(data[i * CHUNK : (i + 1) * CHUNK]).decode(),
             }
+    shutil.rmtree(d, ignore_errors=True)  # warm workers are reused: never leave a job behind
     yield {"done": True, "rc": rc, "secs": round(time.time() - t0, 2)}
 
 
